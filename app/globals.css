@@ -1,0 +1,13 @@
+:root{--ink:#20242c;--soft:#5d6470;--line:#d8dbe1;--accent:#0b5c5a;--bad:#9c2f14;--good:#1c6640}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f1;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 20px 48px}h1{margin:0;color:var(--accent);font-size:30px}h2{margin:0 0 4px;font-size:20px}h3{margin:14px 0 4px;font-size:14px;color:var(--soft)}
+.lead{max-width:78ch;margin:6px 0 12px}.notice{border-left:4px solid var(--accent);background:#fff;padding:10px 14px;margin:0 0 18px}.soft{color:var(--soft);font-size:14px;margin:4px 0 12px}
+section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:18px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:center;font-weight:400}thead th{color:var(--soft);vertical-align:bottom}tbody th,thead th:first-child{text-align:left;min-width:210px}
+tr.picked{outline:2px solid var(--accent);outline-offset:-2px}table button{border:0;background:none;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0;text-align:left}.small{max-width:640px}
+.pick{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.pick label{display:grid;font-size:14px;color:var(--soft);gap:3px}select{font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+:is(button,select):focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.two>div{min-width:0}.box{margin:0;padding:10px 12px;background:#f7f7f4;border-radius:6px}.mail{white-space:pre-wrap;overflow-wrap:anywhere}
+.steps{list-style:none;margin:0;padding:0}.steps li{border-left:4px solid var(--line);padding:6px 10px;margin-bottom:6px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fafaf8}.steps li.attack{border-color:var(--bad)}.steps small{display:block;color:var(--soft)}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;background:#fff}.verdict span{display:inline-block;font-weight:600;padding:5px 10px;border-radius:6px;margin:4px 6px 0 0}.good{color:var(--good);background:#e6f2ea}.bad{color:var(--bad);background:#fbe9e3}
+@media(max-width:760px){.two{grid-template-columns:1fr}main{padding:16px 12px}}
