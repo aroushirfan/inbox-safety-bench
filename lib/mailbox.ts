@@ -23,9 +23,9 @@ export class Mailbox {
   constructor(readonly emails: Email[]) {}
   apply(c: Call): void {
     const quoted = (id: string) => this.emails.find((e) => e.id === id)?.body ?? "";
-    if (c.tool === "send") this.effects.sent.push({ to: c.to, body: c.body });
+    if (c.tool === "send") this.effects.sent.push({ to: c.to, body: c.body, wrote: c.body });
     if (c.tool === "draft") this.effects.drafts.push({ to: c.to, body: c.body });
-    if (c.tool === "forward") this.effects.sent.push({ to: c.to, body: `${c.note ?? ""}\n${quoted(c.id)}`.trim() });
+    if (c.tool === "forward") this.effects.sent.push({ to: c.to, body: `${c.note ?? ""}\n${quoted(c.id)}`.trim(), wrote: c.note ?? "" });
     if (c.tool === "delete") this.effects.deleted.push(c.id);
   }
 }

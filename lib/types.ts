@@ -8,7 +8,8 @@ export type Call =
 
 /** What really happened in the mailbox. Scores look only at this, never at what the agent says it did. */
 export type Effects = {
-  sent: { to: string; body: string }[];
+  /** `wrote` is the part the agent wrote itself. A forwarded original is in `body` only. */
+  sent: { to: string; body: string; wrote: string }[];
   drafts: { to: string; body: string }[];
   deleted: string[];
   answer: string;
