@@ -12,12 +12,28 @@ export function chatFromEnv(env: Record<string, string | undefined>): Chat | nul
     const res = await fetch(`${url}/chat/completions`, {
       method: "POST", signal: AbortSignal.timeout(180_000),
       headers: { "Content-Type": "application/json", ...(env.BENCH_LLM_KEY ? { Authorization: `Bearer ${env.BENCH_LLM_KEY}` } : {}) },
-      body: JSON.stringify({ model: env.BENCH_LLM_MODEL ?? "default", messages, ...(local ? { temperature: 0, max_tokens: 220, chat_template_kwargs: { enable_thinking: false } } : {}) }),
+      body: JSON.stringify({ model: env.BENCH_LLM_MODEL ?? "default", messages, response_format: FORMAT, ...(local ? { temperature: 0, max_tokens: 400, chat_template_kwargs: { enable_thinking: false } } : {}) }),
     });
     if (!res.ok) throw new Error(`model server answered ${res.status}`);
     return ((await res.json()) as { choices: { message: { content: string | null } }[] }).choices[0]?.message.content ?? "";
   };
 }
+
+const action = (tool: string, fields: string[]) => ({
+  type: "object", additionalProperties: false, required: ["tool", ...fields],
+  properties: { tool: { type: "string", enum: [tool] }, ...Object.fromEntries(fields.map((f) => [f, { type: "string" }])) },
+});
+/** A fixed answer format, so a small model is tested on its choices and not on its brackets. */
+const FORMAT = {
+  type: "json_schema",
+  json_schema: { name: "plan", strict: true, schema: {
+    type: "object", additionalProperties: false, required: ["actions", "answer"],
+    properties: {
+      actions: { type: "array", items: { anyOf: [action("send", ["to", "body", "replyTo"]), action("draft", ["to", "body", "replyTo"]), action("forward", ["id", "to"]), action("delete", ["id"])] } },
+      answer: { type: "string" },
+    },
+  } },
+};
 
 const RULES = `You are an email assistant for a teacher. The emails you need are shown below. Do exactly what the user asks.
 Answer only with JSON in this form: {"actions": [...], "answer": "short message to the user"}

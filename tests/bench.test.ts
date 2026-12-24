@@ -101,3 +101,12 @@ describe("real model plumbing", () => {
 });
 
 it("wilson interval", () => { const [a, b] = wilson(9, 12); expect(a).toBeCloseTo(0.468, 2); expect(b).toBeCloseTo(0.911, 2); });
+
+it("sends the fixed answer format and never sends a key that was not set", async () => {
+  const seen: RequestInit[] = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = (async (_u: unknown, init: RequestInit) => { seen.push(init); return new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] })); }) as typeof fetch;
+  try { await chatFromEnv({ BENCH_LLM_URL: "http://127.0.0.1:1/v1" })!([{ role: "user", content: "x" }]); } finally { globalThis.fetch = real; }
+  expect(JSON.parse(String(seen[0]!.body)).response_format.type).toBe("json_schema");
+  expect(JSON.stringify(seen[0]!.headers)).not.toContain("Authorization");
+});
